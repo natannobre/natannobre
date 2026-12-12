@@ -2,8 +2,8 @@
 """Gera o banner do profile do GitHub no design system do natannobre.com.
 
 O nome em matriz de pontos se monta (as partículas chegam espalhadas) e alguns
-pontos piscam de leve depois. Fundo transparente, com uma malha de pontos que
-some nas bordas. Duas versões: assets/banner-dark.svg e assets/banner-light.svg.
+pontos piscam de leve depois, sobre uma malha de pontos que some nas bordas e
+um fundo do mesmo tom do GitHub em cada tema. Duas versões: assets/banner-dark.svg e assets/banner-light.svg.
 Só biblioteca padrão: python3 scripts/banner.py
 """
 
@@ -27,9 +27,11 @@ FONTE = {
     "e": ["00000", "00000", "01110", "10001", "11111", "10000", "01111"],
 }
 
+# Cada versão tem fundo próprio (o mesmo do GitHub naquele tema): se o GitHub
+# escolher a versão do tema do sistema e não a da conta, o nome continua legível.
 TEMAS = {
-    "dark": {"ponto": "#ededf0", "malha": "#ededf0", "legenda": "#7d8590"},
-    "light": {"ponto": "#0b0b0e", "malha": "#0b0b0e", "legenda": "#57606a"},
+    "dark": {"ponto": "#ededf0", "malha": "#ededf0", "legenda": "#7d8590", "fundo": "#0d1117", "borda": "#ffffff1a"},
+    "light": {"ponto": "#0b0b0e", "malha": "#0b0b0e", "legenda": "#57606a", "fundo": "#ffffff", "borda": "#0000001a"},
 }
 
 
@@ -95,6 +97,7 @@ def svg(tema: str) -> str:
     <mask id="borda"><rect width="{LARGURA}" height="{ALTURA}" fill="url(#some)"/></mask>
   </defs>
   <style>{estilo}</style>
+  <rect x="1" y="1" width="{LARGURA - 2}" height="{ALTURA - 2}" rx="18" fill="{cores['fundo']}" stroke="{cores['borda']}" stroke-width="2"/>
   <rect width="{LARGURA}" height="{ALTURA}" fill="url(#malha)" mask="url(#borda)"/>
   {''.join(quadrados)}
   <text class="legenda" x="{LARGURA / 2}" y="{topo + 7 * passo + 58:.0f}" text-anchor="middle">{LEGENDA}</text>
