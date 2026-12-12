@@ -19,6 +19,7 @@ I'm a computer engineer in Brazil and a founding engineer at [StationZero](https
 <!-- latest-writing:start -->
 - [Agents keep rediscovering their own environment](https://natannobre.com/notes/agents-keep-rediscovering-their-environment/) · note
 - [I deleted my process skills and started from zero](https://natannobre.com/notes/i-deleted-my-process-skills-and-started-from-zero/) · note
+- [From prompt to response: explaining LLMs](https://natannobre.com/blog/from-prompt-to-response/) · article
 <!-- latest-writing:end -->
 
 ### Toolbox
