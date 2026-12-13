@@ -7,19 +7,14 @@ data, e reescreve o trecho entre os marcadores
 <!-- latest-writing:start --> e <!-- latest-writing:end -->.
 Roda na GitHub Action .github/workflows/latest-writing.yml; localmente:
 python3 scripts/latest_writing.py
-Com BLOG_COMMIT (o commit do blog que disparou a Action), antes espera a API
-dizer que esse commit está no ar, por até 15 minutos; depois disso segue com o
-que estiver publicado.
 Se o blog não responder ou vier sem itens, sai com erro e não mexe no README.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
-import time
 import urllib.request
 from pathlib import Path
 
@@ -29,39 +24,10 @@ README = Path(__file__).resolve().parent.parent / "README.md"
 INICIO, FIM = "<!-- latest-writing:start -->", "<!-- latest-writing:end -->"
 
 
-ESPERA_MAXIMA = 15 * 60
-INTERVALO = 20
-
-
-def ler() -> dict:
-    pedido = urllib.request.Request(
-        f"{FONTE}?t={int(time.time())}",
-        headers={"User-Agent": "natannobre-profile-readme", "Cache-Control": "no-cache"},
-    )
-    with urllib.request.urlopen(pedido, timeout=30) as resposta:
-        return json.load(resposta)
-
-
-def esperar_commit(commit: str) -> dict:
-    """Lê a API até ela dizer que o commit está no ar (ou até ESPERA_MAXIMA)."""
-    limite = time.monotonic() + ESPERA_MAXIMA
-    while True:
-        dados = ler()
-        no_ar = dados.get("commit") or ""
-        if no_ar.startswith(commit) or commit.startswith(no_ar or "-"):
-            print(f"O blog já serve o commit {commit[:7]}.")
-            return dados
-        if time.monotonic() >= limite:
-            print(f"O commit {commit[:7]} não apareceu em 15 minutos (no ar: {no_ar[:7] or 'nenhum'}); sigo com o que está publicado.")
-            return dados
-        time.sleep(INTERVALO)
-
-
 def itens() -> list[dict]:
-    commit = os.environ.get("BLOG_COMMIT", "").strip().lower()
-    if commit and not re.fullmatch(r"[0-9a-f]{7,40}", commit):
-        raise SystemExit(f"BLOG_COMMIT inválido: {commit!r}")
-    dados = esperar_commit(commit) if commit else ler()
+    pedido = urllib.request.Request(FONTE, headers={"User-Agent": "natannobre-profile-readme"})
+    with urllib.request.urlopen(pedido, timeout=30) as resposta:
+        dados = json.load(resposta)
     validos = [i for i in dados.get("items", []) if i.get("title") and i.get("url", "").startswith("https://")]
     if not validos:
         raise SystemExit("A API do blog veio sem itens; o README não foi alterado.")
