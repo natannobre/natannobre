@@ -1,12 +1,19 @@
 # Atualiza a lista "Latest writing" do README com os textos publicados em
-# natannobre.com (api/writing.json). Roda uma vez por dia (06:17 em Brasília)
-# e sob demanda; só faz commit quando a lista muda.
+# natannobre.com (api/writing.json). O blog dispara esta Action a cada push de
+# conteúdo (input commit: ela espera a Cloudflare publicar esse commit); roda
+# também uma vez por dia (06:17 em Brasília) e sob demanda. Só faz commit
+# quando a lista muda.
 name: Latest writing
 
 on:
   schedule:
     - cron: "17 9 * * *"
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit do blog que precisa estar no ar antes de atualizar (opcional)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -18,11 +25,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - name: Reescreve a lista com o blog
+        env:
+          BLOG_COMMIT: ${{ inputs.commit }}
         run: python3 scripts/latest_writing.py
 
       - name: Commit se mudou
@@ -34,4 +43,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Latest writing: atualiza com o blog" -- README.md
+          git pull --rebase origin main
           git push
