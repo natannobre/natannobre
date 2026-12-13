@@ -1,11 +1,11 @@
 # Atualiza a lista "Latest writing" do README com os textos publicados em
-# natannobre.com (api/writing.json). Roda de hora em hora e sob demanda; só
-# faz commit quando a lista muda.
+# natannobre.com (api/writing.json). Roda uma vez por dia (06:17 em Brasília)
+# e sob demanda; só faz commit quando a lista muda.
 name: Latest writing
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:
