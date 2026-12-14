@@ -21,8 +21,8 @@ I'm a computer engineer in Brazil and a founding engineer at [StationZero](https
 <!-- latest-writing:start -->
 - [Reversibility is a good test for agent autonomy](https://natannobre.com/notes/reversibility-is-a-good-test-for-agent-autonomy/) · note
 - [How a meta-repository improves your coding sessions](https://natannobre.com/blog/how-a-meta-repository-improves-your-coding-sessions/) · article
-- [Agents keep rediscovering their own environment](https://natannobre.com/notes/agents-keep-rediscovering-their-environment/) · note
 - [I deleted my process skills and started from zero](https://natannobre.com/notes/i-deleted-my-process-skills-and-started-from-zero/) · note
+- [Agents keep rediscovering their own environment](https://natannobre.com/notes/agents-keep-rediscovering-their-environment/) · note
 - [From prompt to response: explaining LLMs](https://natannobre.com/blog/from-prompt-to-response/) · article
 <!-- latest-writing:end -->
 
