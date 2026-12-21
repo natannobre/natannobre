@@ -6,16 +6,16 @@
   </picture>
 </p>
 
-I'm a computer engineer in Brazil and a founding engineer at [StationZero](https://stationzero.ai), an AI deployment company for retail and e-commerce. I work in three roles at once: **software engineer** on the core platform, **forward deployed engineer** inside client operations, and **AI engineer** on the agents and the systems that run them. Moving between them is how I make product, design and architecture decisions: what I see inside a client's operation decides what goes into the platform. I write about what I learn at [natannobre.com](https://natannobre.com).
+Computer engineer in Brazil, founding engineer at [StationZero](https://stationzero.ai), where I put AI to work inside retail and e-commerce companies. I'm a **software engineer**, a **forward deployed engineer** and an **AI engineer**: what I see inside a client's operation shapes what I build. I write about what I learn at [natannobre.com](https://natannobre.com).
 
 ### What I've been working on
-- **Agent platform**, *as one of the engineers on the team:* the product where companies create, configure and talk to their AI agents, with chat on WhatsApp, Slack and Telegram, third-party integrations, scheduled routines, billing and usage tracking.
-- **Agent runtime**, *as one of the engineers on the team:* each company's agents run isolated, with their own memory, routines and tools, extended through plugins. My part included moving agents to a new native harness, reversibly, without losing memory, routines or channel history.
-- **Procedures:** a business process described in a conversation becomes a governed procedure, approved once by a person and then executed by the agent on any channel.
-- **Deterministic workflows for agents:** durable workflows for each client, versioned in the client's own repository. Unlike n8n or Node-RED, they run as tool calls: the agent sees each workflow as one more tool it can call, and every execution keeps a history and a map.
-- **Software Factory**, *as one of the engineers on the team, in progress:* coding agents that pick up tasks from the backlog and deliver pull requests ready for review, asking a person only when they are blocked. I've built much of the cloud architecture, testing how it should run before it existed, and the orchestration between the implementer, orchestrator and judge agents, including which steps of the pipeline stay deterministic and which are left to the agents.
-- **Harness for coding agents:** a meta-repository that gives every coding session the same map: shared instructions and skills for Claude Code and Codex, worktrees created deterministically by a CLI, each with its own isolated environment, and merge rules that check the evidence on the exact commit. On top of it, a task board where an orchestrator agent plans, delegates and verifies the work. An article about the meta-repository is coming soon on my site.
-- **Observability with privacy:** logs and metrics across the platform, with secrets and private content filtered out, and read-only access for agents.
+- **Agent platform:** where companies create, configure and talk to their AI agents.
+- **Agent runtime:** isolated agents, each with its own memory, routines and tools.
+- **Software Factory:** coding agents that turn backlog tasks into pull requests.
+- **Procedures:** a conversation becomes a process that agents can run.
+- **Deterministic workflows:** durable workflows that agents run as tool calls.
+- **Harness for coding agents:** one [meta-repository](https://natannobre.com/blog/how-a-meta-repository-improves-your-coding-sessions/) that gives every session the same map.
+- **Observability:** logs and metrics with secrets and private content filtered out.
 
 ### Latest writing
 <!-- latest-writing:start -->
