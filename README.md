@@ -19,10 +19,10 @@ Computer engineer in Brazil, founding engineer at [StationZero](https://stationz
 
 ### Latest writing
 <!-- latest-writing:start -->
+- [Before adding another agent, find your bottleneck](https://natannobre.com/notes/before-adding-another-agent-find-your-bottleneck/) · note
 - [Make your agents tell you what they assumed](https://natannobre.com/notes/make-your-agents-tell-you-what-they-assumed/) · note
 - [Reversibility is a good test for agent autonomy](https://natannobre.com/notes/reversibility-is-a-good-test-for-agent-autonomy/) · note
 - [How a meta-repository improves your coding sessions](https://natannobre.com/blog/how-a-meta-repository-improves-your-coding-sessions/) · article
-- [I deleted my process skills and started from zero](https://natannobre.com/notes/i-deleted-my-process-skills-and-started-from-zero/) · note
 - [From prompt to response: explaining LLMs](https://natannobre.com/blog/from-prompt-to-response/) · article
 <!-- latest-writing:end -->
 
